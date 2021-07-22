@@ -5,8 +5,7 @@ Welcome to the Phasebook wiki!
 -- not yet live --
 
 * [MVP List](mvp-list)
-* [Schema](schema)
-* [Routes](routes)
+* [Database Schema](database-schema)
 * [Sample State](sample-state)
-* [Component Hierarchy](component-hierarchy)
-* [Wireframes](wireframes)
+* [Frontend Routes and Components](frontend-routes-and-components)
+* [Backend Routes](backend-routes)
