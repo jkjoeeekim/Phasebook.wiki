@@ -1,4 +1,4 @@
-Welcome to the PhaseBook wiki!
+Welcome to the Phasebook wiki!
 
 # PhaseBook Design Documents
 
