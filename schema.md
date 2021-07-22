@@ -1,4 +1,4 @@
-Postgresql Database Schema
+# Postgresql Database Schema
 
 ## `users`
 
