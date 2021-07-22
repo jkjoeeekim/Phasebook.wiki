@@ -4,7 +4,7 @@ Welcome to the PhaseBook wiki!
 
 -- not yet live --
 
-MVP list
+[MVP List](https://github.com/jkjoeeekim/PhaseBook/wiki/mvp-list)MVP list
 Schema
 Sample State
 Frontend routes and components
