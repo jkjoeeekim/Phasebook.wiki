@@ -64,7 +64,7 @@
 * `user_id`, `tag_id`
 ### Column name description:
 * `author_id` = The User that created this Post
-* `user_id`(optional) = The User page where the post belongs, or posts index page by default.
+* `user_id`(optional) = The User page where the post belongs to, or posts index page by default.
 * `tag_id`(optional) = The User whose id matches up with a friend on `friendships` table.
 
 
