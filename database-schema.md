@@ -1,6 +1,6 @@
 # Postgresql Database Schema
 
-## `users`
+# `users_table` (Users)
 
 | **column name**       | **data type** | **details**                        |
 | --------------------- | ------------- | ---------------------------------- |
@@ -32,7 +32,8 @@
 ### Optional fields for User creation:
 * `workplace`, `college`, `high_school`, `current_city`, `city`, `hometown`, `relationship_status`, `relationship_id`, `religious_views`, `language`, `address`, `phone_number`
 
-## `friendships` (joins-table)
+
+# `friendships_table` (Joins-Table)
 | **column name**   | **data type** | **details**                                      |
 | ----------------- | ------------- | ------------------------------------------------ |
 | `id`              | `integer`       | `null: false`, `primary_key`                   |
@@ -42,16 +43,44 @@
 | `updated_at`      | `datetime`      | `null: false`                                  |
 
 ### Important note:
-* Should add two `friendships` for each `friendship`.
+* Should add two `friendships` for each `friendship`
 
-## `posts`
 
-| **column name**   | **data type** | **details**               |
-| ----------------- | ------------- | ------------------------- |
-| `id`              | `integer`     | not null, primary key     |
-| `body`            | `string`      | not null                  |
-| `user_id`         | `integer`     | not null, foreign key     |
-| `author_id`       | `integer`     | not null                  |
-| `session_token`   | `string`      | not null, indexed, unique |
-| `created_at`      | `datetime`    | not null                  |
-| `updated_at`      | `datetime`    | not null                  |
+# `posts_table` (Posts)
+
+| **column name**   | **data type** | **details**                      |
+| ----------------- | ------------- | ----------------------------     |
+| `id`              | `integer`     | `null: false`, `primary_key`     |
+| `body`            | `string`      | `null: false`                    |
+| `user_id`         | `integer`     | `foreign_key`                    |
+| `author_id`       | `integer`     | `null: false`, `foreign_key`     |
+| `tag_id`          | `integer`     | `indexed`, `unique [scope: :id]` |
+| `created_at`      | `datetime`    | `null: false`                    |
+| `updated_at`      | `datetime`    | `null: false`                    |
+
+### Required fields for Post creation:
+* `body`, `author_id`
+### Optional fields for Post creation:
+* `user_id`, `tag_id`
+### Column name description:
+* `author_id` = The User that created this Post
+* `user_id`(optional) = The User page where the post belongs, or posts index page by default.
+* `tag_id`(optional) = The User whose id matches up with a friend on `friendships` table.
+
+
+# `messages_table` (Messages)
+
+| **column name**   | **data type** | **details**                      |
+| ----------------- | ------------- | ----------------------------     |
+| `id`              | `integer`     | `null: false`, `primary_key`     |
+| `body`            | `string`      | `null: false`                    |
+| `user_id`         | `integer`     | `null: false`, `foreign_key`     |
+| `author_id`       | `integer`     | `null: false`, `foreign_key`     |
+| `created_at`      | `datetime`    | `null: false`                    |
+| `updated_at`      | `datetime`    | `null: false`                    |
+
+### Required fields for Message creation:
+* `body`, `user_id`, `author_id`
+### Column name description:
+* `user_id` = The User receiving the message
+* `author_id` = The User sending the message
