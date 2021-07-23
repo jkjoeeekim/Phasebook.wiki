@@ -1,6 +1,6 @@
 # MVP List
 
-Phasebook, a Facebook clone, is a social media application that allows users to interact with friends online.
+### Phasebook, a Facebook clone, is a social media application that allows users to interact with friends online.
 
 ## 1. Able to sign up a `User` and customize your index page.
 
