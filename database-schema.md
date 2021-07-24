@@ -12,8 +12,8 @@
 | `gender`              | `string`      | `null: false`                      |
 | `password_digest`     | `string`      | `null: false`                      |
 | `session_token`       | `string`      | `null: false`, `indexed`, `unique` |
-| `workplace`           | `string`      | `indexed`, `unique [scope: :id]`   |
-| `college`             | `string`      | `indexed`, `unique [scope: :id]`   |
+| `workplace`           | `string`      | `indexed`,                         |
+| `college`             | `string`      | `indexed`,                         |
 | `high_school`         | `string`      | `indexed`, `unique [scope: :id]`   |
 | `current_city`        | `string`      | `indexed`, `unique [scope: :id]`   |
 | `city`                | `string`      | `indexed`, `unique [scope: :id]`   |
@@ -34,15 +34,17 @@
 
 
 # `friendships_table` (Joins-Table)
-| **column name**   | **data type** | **details**                                      |
-| ----------------- | ------------- | ------------------------------------------------ |
-| `id`              | `integer`       | `null: false`, `primary_key`                   |
-| `user_id`         | `integer`       | `null: false`, `unique [:user_id, :friend_id]` |
-| `friend_id`       | `integer`       | `null: false`, `unique [:user_id, :friend_id]` |
-| `created_at`      | `datetime`      | `null: false`                                  |
-| `updated_at`      | `datetime`      | `null: false`                                  |
+| **column name**   | **data type** | **details**                                                                |
+| ----------------- | ------------- | -------------------------------------------------------------------------- |
+| `id`              | `integer`       | `null: false`, `primary_key`                                             |
+| `user_id`         | `integer`       | `null: false`, `indexed`, `unique [:user_id, :friend_id]`, `foreign_key` |
+| `friend_id`       | `integer`       | `null: false`, `indexed`, `unique [:user_id, :friend_id]`, `foreign_key` |
+| `created_at`      | `datetime`      | `null: false`                                                            |
+| `updated_at`      | `datetime`      | `null: false`                                                            |
 
 ### Important note:
+* `user_id` (foreign Key) references `User`
+* `friend_id` (foreign Key) references `User`
 * Should add two `friendships` for each `friendship`
 
 
@@ -54,7 +56,6 @@
 | `body`            | `string`      | `null: false`                    |
 | `user_id`         | `integer`     | `foreign_key`                    |
 | `author_id`       | `integer`     | `null: false`, `foreign_key`     |
-| `tag_id`          | `integer`     | `indexed`, `unique [scope: :id]` |
 | `created_at`      | `datetime`    | `null: false`                    |
 | `updated_at`      | `datetime`    | `null: false`                    |
 
@@ -65,7 +66,17 @@
 ### Column name description:
 * `author_id` = The User that created this Post
 * `user_id`(optional) = The User page where the post belongs to, or posts index page by default.
-* `tag_id`(optional) = The User whose id matches up with a friend on `friendships` table.
+
+
+# `tags_table` (Tags)
+
+| **column name**   | **data type** | **details**                      |
+| ----------------- | ------------- | ----------------------------     |
+| `id`              | `integer`     | `null: false`, `primary_key`     |
+| `post_id`         | `integer`     | `null: false`                    |
+| `user_id`         | `integer`     | `null: false`                    |
+| `created_at`      | `datetime`    | `null: false`                    |
+| `updated_at`      | `datetime`    | `null: false`                    |
 
 
 # `messages_table` (Messages)
@@ -74,7 +85,7 @@
 | ----------------- | ------------- | ----------------------------     |
 | `id`              | `integer`     | `null: false`, `primary_key`     |
 | `body`            | `string`      | `null: false`                    |
-| `user_id`         | `integer`     | `null: false`, `foreign_key`     |
+| `receiver_id`     | `integer`     | `null: false`, `foreign_key`     |
 | `author_id`       | `integer`     | `null: false`, `foreign_key`     |
 | `created_at`      | `datetime`    | `null: false`                    |
 | `updated_at`      | `datetime`    | `null: false`                    |
@@ -82,5 +93,5 @@
 ### Required fields for Message creation:
 * `body`, `user_id`, `author_id`
 ### Column name description:
-* `user_id` = The User receiving the message
+* `receiver_id` = The User receiving the message
 * `author_id` = The User sending the message
