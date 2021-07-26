@@ -47,8 +47,7 @@
 * `user_id` = The User that requested a friendship
 * `friend_id` = The User that accepted the friendship
 ### Important note:
-* `user_id` (foreign Key) references `User`
-* `friend_id` (foreign Key) references `User`
+* `friendships_table` is self-referencing `users_table`
 * Should add two `friendships` for each `friendship`
 
 # `posts_table` (Posts)
@@ -56,6 +55,7 @@
 | ----------------- | ------------- | ------------------------------------- |
 | `id`              | `integer`     | `null: false`, `primary_key`          |
 | `body`            | `string`      | `null: false`                         |
+| `post_id`         | `integer`     | `indexed`, `foreign_key`, `allow_nil` |
 | `user_id`         | `integer`     | `indexed`, `foreign_key`, `allow_nil` |
 | `picture_id`      | `integer`     | `indexed`, `foreign_key`, `allow_nil` |
 | `author_id`       | `integer`     | `null: false`, `foreign_key`          |
@@ -65,11 +65,43 @@
 ### Required fields for Post creation:
 * `body`, `author_id`
 ### Optional fields for Post creation:
-* `user_id`, `tag_id`, `picture_id`
+* `post_id`, `user_id`, `picture_id`
 ### Column name description:
 * `author_id` = The User that created this Post
 * `user_id`(optional) = The User page where the post belongs to, or posts index page by default
 * `picture_id`(optional) = The Picture this post is pointing to
+
+# `comments_table` (Comments Joins-Table)
+| **column name**   | **data type** | **details**                                                                 |
+| ----------------- | ------------- | --------------------------------------------------------------------------- |
+| `id`              | `integer`       | `null: false`, `primary_key`                                              |
+| `post_id`         | `integer`       | `null: false`, `indexed`, `unique [:post_id, :comment_id]`, `foreign_key` |
+| `comment_id`      | `integer`       | `null: false`, `indexed`, `unique [:post_id, :commend_id]`, `foreign_key` |
+| `created_at`      | `datetime`      | `null: false`                                                             |
+| `updated_at`      | `datetime`      | `null: false`                                                             |
+
+### Required fields for Comments creation:
+* `post_id`, `comment_id`
+### column name description: 
+* `post_id` = The Post that contains this comment
+* `comment_id` = The Post that is the comment
+### Important note:
+* `comments_table` is self-referencing `posts_table`
+
+# `likes_table` (Post/User Likes Joins-Table)
+| **column name**   | **data type** | **details**                                                              |
+| ----------------- | ------------- | ------------------------------------------------------------------------ |
+| `id`              | `integer`       | `null: false`, `primary_key`                                           |
+| `post_id`         | `integer`       | `null: false`, `indexed`, `unique [:post_id, :user_id]`, `foreign_key` |
+| `user_id`         | `integer`       | `null: false`, `indexed`, `unique [:post_id, :user_id]`, `foreign_key` |
+| `created_at`      | `datetime`      | `null: false`                                                          |
+| `updated_at`      | `datetime`      | `null: false`                                                          |
+
+### Required fields for Likes creation:
+* `post_id`, `user_id`
+### column name description: 
+* `post_id` = The Post that is being liked
+* `user_id` = The User that liked the comment
 
 # `post_user_tags_table` (Post/User Tags Joins-Table)
 | **column name**   | **data type** | **details**                  |
@@ -91,18 +123,14 @@
 | ----------------- | ------------- | ----------------------------     |
 | `id`              | `integer`     | `null: false`, `primary_key`     |
 | `image_url`       | `string`      | `null: false`                    |
-| `body`            | `text`        | `allow_nil`                      |
 | `user_id`         | `integer`     | `null: false`, `foreign_key`     |
 | `created_at`      | `datetime`    | `null: false`                    |
 | `updated_at`      | `datetime`    | `null: false`                    |
 
 ### Required fields for Picture creation:
 * `image_url`, `user_id`
-### Optional field for Picture creation:
-* `body`
 ### Column name description:
 * `image_url` = A url link for an image
-* `body`(optional) = An optional text field that is a description of the picture
 * `user_id` = The User this picture belongs to
 
 # `picture_user_tags_table` (Picture/User Tags Joins-Table)
