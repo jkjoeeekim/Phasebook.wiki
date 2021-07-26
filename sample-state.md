@@ -129,7 +129,7 @@
 }
 ```
 
-#Sample state, user's page (`users#show`)
+# Sample state, user's page (`users#show`)
 ```
 {
 	entities: {
