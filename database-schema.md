@@ -7,7 +7,7 @@
 | `first_name`          | `string`      | `null: false`, `indexed`           |
 | `last_name`           | `string`      | `null: false`, `indexed`           |
 | `email`               | `string`      | `null: false`, `indexed`, `unique` |
-| `birthday`            | `string`      | `null: false`                      |
+| `birthday`            | `date`        | `null: false`                      |
 | `gender`              | `string`      | `null: false`                      |
 | `password_digest`     | `string`      | `null: false`                      |
 | `session_token`       | `string`      | `null: false`, `indexed`, `unique` |
