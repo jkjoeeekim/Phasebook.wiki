@@ -137,6 +137,7 @@
 			3: {
 				id: 3,
 				body: "Picture with my husband during our vacation!",
+                                user_id: 30,
 				picture_id: 7,
 				author_id: 30,
 				comments: [5],
@@ -152,6 +153,7 @@
 			6: {
 				id: 6,
 				body: "Happy Birthday!!",
+                                user_id: 30,
 				author_id: 20,
 				comments: [8, 9, 11],
 				likes: [30, 40, 60, 150]
