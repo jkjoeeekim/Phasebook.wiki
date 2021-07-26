@@ -11,20 +11,20 @@
 | `gender`              | `string`      | `null: false`                      |
 | `password_digest`     | `string`      | `null: false`                      |
 | `session_token`       | `string`      | `null: false`, `indexed`, `unique` |
-| `workplace`           | `string`      | `indexed`,                         |
-| `college`             | `string`      | `indexed`,                         |
-| `high_school`         | `string`      | `indexed`, `unique [scope: :id]`   |
-| `current_city`        | `string`      | `indexed`, `unique [scope: :id]`   |
-| `city`                | `string`      | `indexed`, `unique [scope: :id]`   |
-| `hometown`            | `string`      | `indexed`, `unique [scope: :id]`   |
-| `relationship_status` | `string`      | `indexed`, `unique [scope: :id]`   |
-| `relationship_id`     | `integer`     | `indexed`, `unique [scope: :id]`   |
-| `religious_views`     | `string`      | `indexed`, `unique [scope: :id]`   |
-| `language`            | `string`      | `indexed`, `unique [scope: :id]`   |
-| `address`             | `string`      | `indexed`, `unique [scope: :id]`   |
-| `phone_number`        | `string`      | `indexed`, `unique [scope: :id]`   |
-| `created_at`          | `datetime`    | `null: false`                      |
-| `updated_at`          | `datetime`    | `null: false`                      |
+| `workplace`           | `string`      |                                    |
+| `college`             | `string`      |                                    |
+| `high_school`         | `string`      |                                    |
+| `current_city`        | `string`      |                                    |
+| `city`                | `string`      |                                    |
+| `hometown`            | `string`      |                                    |
+| `relationship_status` | `string`      |                                    |
+| `relationship_id`     | `integer`     |                                    |
+| `religious_views`     | `string`      |                                    |
+| `language`            | `string`      |                                    |
+| `address`             | `string`      |                                    |
+| `phone_number`        | `string`      |                                    |
+| `created_at`          | `datetime`    |                                    |
+| `updated_at`          | `datetime`    |                                    |
 
 ### Required fields for User creation:
 * `first_name`, `last_name`, `email`, `birthday`, `gender`.
