@@ -51,6 +51,41 @@
 * `friend_id` (foreign Key) references `User`
 * Should add two `friendships` for each `friendship`
 
+# `posts_table` (Posts)
+| **column name**   | **data type** | **details**                           |
+| ----------------- | ------------- | ------------------------------------- |
+| `id`              | `integer`     | `null: false`, `primary_key`          |
+| `body`            | `string`      | `null: false`                         |
+| `user_id`         | `integer`     | `indexed`, `foreign_key`, `allow_nil` |
+| `picture_id`      | `integer`     | `indexed`, `foreign_key`, `allow_nil` |
+| `author_id`       | `integer`     | `null: false`, `foreign_key`          |
+| `created_at`      | `datetime`    | `null: false`                         |
+| `updated_at`      | `datetime`    | `null: false`                         |
+
+### Required fields for Post creation:
+* `body`, `author_id`
+### Optional fields for Post creation:
+* `user_id`, `tag_id`, `picture_id`
+### Column name description:
+* `author_id` = The User that created this Post
+* `user_id`(optional) = The User page where the post belongs to, or posts index page by default
+* `picture_id`(optional) = The Picture this post is pointing to
+
+# `post_user_tags_table` (Post/User Tags Joins-Table)
+| **column name**   | **data type** | **details**                  |
+| ----------------- | ------------- | ---------------------------- |
+| `id`              | `integer`     | `null: false`, `primary_key` |
+| `post_id`         | `integer`     | `null: false`                |
+| `user_id`         | `integer`     | `null: false`                |
+| `created_at`      | `datetime`    | `null: false`                |
+| `updated_at`      | `datetime`    | `null: false`                |
+
+### Required fields for Post/User Tag creation:
+* `post_id`, `user_id`
+### column name description: 
+* `post_id` = The Post this tag is written on
+* `user_id` = The User this tag is pointing to
+
 # `pictures_table` (Pictures)
 | **column name**   | **data type** | **details**                      |
 | ----------------- | ------------- | ----------------------------     |
@@ -83,40 +118,6 @@
 * `picture_id`, `user_id`
 ### Column name description:
 * `picture_id` = The Picture this tag is located on
-* `user_id` = The User this tag is pointing to
-
-# `posts_table` (Posts)
-| **column name**   | **data type** | **details**                           |
-| ----------------- | ------------- | ------------------------------------- |
-| `id`              | `integer`     | `null: false`, `primary_key`          |
-| `body`            | `string`      | `null: false`                         |
-| `user_id`         | `integer`     | `indexed`, `foreign_key`, `allow_nil` |
-| `author_id`       | `integer`     | `null: false`, `foreign_key`          |
-| `created_at`      | `datetime`    | `null: false`                         |
-| `updated_at`      | `datetime`    | `null: false`                         |
-
-### Required fields for Post creation:
-* `body`, `author_id`
-### Optional fields for Post creation:
-* `user_id`, `tag_id`
-### Column name description:
-* `author_id` = The User that created this Post
-* `user_id`(optional) = The User page where the post belongs to, or posts index page by default.
-
-
-# `post_user_tags_table` (Post/User Tags Joins-Table)
-| **column name**   | **data type** | **details**                  |
-| ----------------- | ------------- | ---------------------------- |
-| `id`              | `integer`     | `null: false`, `primary_key` |
-| `post_id`         | `integer`     | `null: false`                |
-| `user_id`         | `integer`     | `null: false`                |
-| `created_at`      | `datetime`    | `null: false`                |
-| `updated_at`      | `datetime`    | `null: false`                |
-
-### Required fields for Post/User Tag creation:
-* `post_id`, `user_id`
-### column name description: 
-* `post_id` = The Post this tag is written on
 * `user_id` = The User this tag is pointing to
 
 # `messages_table` (Messages)
