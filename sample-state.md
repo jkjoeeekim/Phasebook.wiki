@@ -46,6 +46,35 @@
 				likes: [30]
 			}
 		},
+		comments: {
+			4: {
+				id: 4,
+				body: "That looks amazing!",
+				post_id: 1,
+				author_id: 40,
+				likes: [20, 30]
+			},
+			7: {
+				id: 7,
+				body: "Theres one downtown that's really good",
+				post_id: 2,
+				author_id: 40
+			},
+			10: {
+				id: 10,
+				body: "You should try this place called Il Paco",
+                                post_id: 2,
+				author_id: 60,
+				likes: [150, 30]
+			},
+			15: {
+				id: 15,
+				body: "I was there last night, it was amazing! You need to try it",
+                                post_id: 2,
+				author_id: 150,
+				likes: [30]
+			}
+		},
 		users: {
 			20: {
 				id: 20,
