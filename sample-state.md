@@ -13,7 +13,7 @@
 			},
 			2: {
 				id: 2,
-				body: "Anyone have recommendations for pasta restaurants? Looking for something around Los Angeles",
+				body: "Anyone have recommendations for pasta restaurants?",
 				author_id: 30,
 				comments: [7, 10, 15],
 				likes: [20, 40, 150]
