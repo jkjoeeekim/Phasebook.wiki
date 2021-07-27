@@ -24,7 +24,7 @@
 * User can view all comments on a post.
 * User can create a new comment on a post.
 * User can delete a comment on a post.
-* **A `Comment` is a `Post` with a `post_id`**
+* ***Comments are posts with post_id's***
 
 ## 5. Heroku deployment
 
