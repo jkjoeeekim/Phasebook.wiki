@@ -2,5 +2,8 @@
 * `/`
     * `PostIndex`
 * `/login`
+    * `SessionForm`
 * `/signup`
-* `/profile/:userId`
+    * `SessionForm`
+* `/:userId`
+    * `ProfileComponent`
