@@ -7,3 +7,7 @@
     * `SessionForm`
 * `/:userId`
     * `ProfileComponent`
+* `/:comments`
+    * `.`
+* `/:posts`
+    * `.`
