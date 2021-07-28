@@ -1,13 +1,9 @@
 # Frontend Routes
 * `/`
-    * `PostIndex`
+    * `PostIndexComponent`
 * `/login`
     * `SessionForm`
 * `/signup`
     * `SessionForm`
 * `/:userId`
     * `ProfileComponent`
-* `/:comments`
-    * `.`
-* `/:posts`
-    * `.`
