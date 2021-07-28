@@ -15,6 +15,10 @@
 
 ### `posts`
 * `GET /api/posts` - sends a `GET` request for all posts, filtered by `data`/`params`
-* `GET /api/posts/:user_id` - sends a `GET` request to get all posts on `:user_id`'s profile
+* `GET /api/user/id/posts` - sends a `GET` request to get all posts on `:user_id`'s profile
 * `POST /api/posts` - sends a `POST` request for a new post on `posts#index`.
-* `POST /api/posts/:user_id` - sends a `POST` request for a new post on `:user_id`'s profile
+* `POST /api/user/id/posts` - sends a `POST` request for a new post on `:user_id`'s profile
+
+### `comments`
+
+### `pictures`
