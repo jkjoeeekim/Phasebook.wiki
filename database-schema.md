@@ -1,6 +1,6 @@
 # Postgresql Database Schema
 
-# `users_table` (Users)
+# `users` (User)
 | **column name**       | **data type** | **details**                        |
 | --------------------- | ------------- | ---------------------------------- |
 | `id`                  | `integer`     | `null: false`, `primary_key`       |
@@ -36,7 +36,7 @@
 * `has_many: pictures`
 * `has_many: messages`
 
-# `friendships_table` (Friendships Joins-Table)
+# `friendships` (Friendships Joins-Table)
 | **column name**   | **data type** | **details**                                                                |
 | ----------------- | ------------- | -------------------------------------------------------------------------- |
 | `id`              | `integer`       | `null: false`, `primary_key`                                             |
@@ -51,13 +51,12 @@
 * `user_id` = The User that requested a friendship
 * `friend_id` = The User that accepted the friendship
 ### Associations:
-* `belongs_to: user`
-* `belongs_to: friend`
+* `has_many: friendships`
 ### Important note:
 * `friendships_table` is self-referencing `users_table`
 * Should add two `friendships` for each `friendship`
 
-# `posts_table` (Posts)
+# `posts` (Post)
 | **column name**   | **data type** | **details**                           |
 | ----------------- | ------------- | ------------------------------------- |
 | `id`              | `integer`     | `null: false`, `primary_key`          |
@@ -84,7 +83,7 @@
 * `has_one: picture`
 * `belongs_to: author`
 
-# `comments_table` (Comments Joins-Table)
+# `comments` (Comments Joins-Table)
 | **column name**   | **data type** | **details**                                                                 |
 | ----------------- | ------------- | --------------------------------------------------------------------------- |
 | `id`              | `integer`       | `null: false`, `primary_key`                                              |
@@ -104,7 +103,7 @@
 ### Important note:
 * `comments_table` is self-referencing `posts_table`
 
-# `likes_table` (Post/User Likes Joins-Table)
+# `likes` (Post/User Likes Joins-Table)
 | **column name**   | **data type** | **details**                                                              |
 | ----------------- | ------------- | ------------------------------------------------------------------------ |
 | `id`              | `integer`       | `null: false`, `primary_key`                                           |
@@ -122,7 +121,7 @@
 * `belongs_to: post`
 * `belongs_to: liker`
 
-# `post_user_tags_table` (Post/User Tags Joins-Table)
+# `post_tags` (Post/User Tags Joins-Table)
 | **column name**   | **data type** | **details**                  |
 | ----------------- | ------------- | ---------------------------- |
 | `id`              | `integer`     | `null: false`, `primary_key` |
@@ -160,7 +159,7 @@
 * `belongs_to: user`
 * `belongs_to: post`
 
-# `picture_user_tags_table` (Picture/User Tags Joins-Table)
+# `picture_tags` (Picture/User Tags Joins-Table)
 | **column name**   | **data type** | **details**                             |
 | ----------------- | ------------- | --------------------------------------- |
 | `id`              | `integer`     | `null: false`, `primary_key`            |
@@ -178,7 +177,7 @@
 * `belongs_to: picture`
 * `belongs_to: user`
 
-# `messages_table` (Messages)
+# `messages` (Messages)
 | **column name**   | **data type** | **details**                  |
 | ----------------- | ------------- | ---------------------------- |
 | `id`              | `integer`     | `null: false`, `primary_key` |
