@@ -10,7 +10,7 @@
 * `POST /api/users` - sends a `POST` request to sign up user
 
 ### `friendships`
-* `GET /api/user/:id/friendships` - returns all users that are friends with selected user
+* `GET /api/user/:id/friends` - returns all users that are friends with selected user
 
 ### `session`
 * `POST /api/session` - sends a `POST` request to log in user
@@ -20,7 +20,6 @@
 * `GET /api/posts` - sends a `GET` request for all posts, filtered by `data`/`params`
 * `GET /api/posts/:id` - sends a `GET` request for post with corresponding `post_id`
 * `GET /api/user/:id/posts` - sends a `GET` request to get all posts with corresponding `user_id`
-* `GET /api/user/:id/posts/:id` - sends a `GET` request for post with matching id
 * `POST /api/posts` - sends a `POST` request for a new post on `posts#index`.
 * `POST /api/user/:id/posts` - sends a `POST` request for a new post on the profile of corresponding `user_id`
 
