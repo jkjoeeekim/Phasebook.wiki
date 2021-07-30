@@ -139,7 +139,7 @@
 * `belongs_to: post`
 * `belongs_to: tagged_user`
 
-# `pictures_table` (Pictures)
+# `pictures` (Pictures)
 | **column name**   | **data type** | **details**                      |
 | ----------------- | ------------- | ----------------------------     |
 | `id`              | `integer`     | `null: false`, `primary_key`     |
