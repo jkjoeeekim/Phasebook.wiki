@@ -30,11 +30,11 @@
 * User can tag a friend as a hyperlink on a post/comment/picture.
 * User can click on the tag and will be directed to tagged user's show page.
 
-## 6. Create and send a message to another user (est. 3 days)
+## 6. Heroku deployment
+
+## 7. Production README
+
+## BONUS: Create and send a message to another user (est. 3 days)
 * User can send a direct message to another user.
 * If the other user is a friend, they will be able to see the message directly.
 * If the other user is NOT a friend, they will need to accept the message request before revealing the contents.
-
-## 7. Heroku deployment
-
-## 8. Production README
