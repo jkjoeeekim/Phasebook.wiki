@@ -6,7 +6,7 @@
 ## API Endpoints
 ### `users`
 * `GET /api/user/:id` - returns the profile of selected user id
-* `GET /api/users` - sends a 'GET` request for all users, filtered by `data`/`params`
+* `GET /api/users` - sends a `GET` request for all users, filtered by `data`/`params`
 * `POST /api/users` - sends a `POST` request to sign up user
 
 ### `session`
