@@ -13,18 +13,17 @@
 * User can accept a friendship with another user.
 * User can delete a friendship with another user.
 
-## 3. View/create/delete posts on homepage(News feed) and user show page(profile) (est. 2 days)
+## 3. View/create/delete posts/comments on homepage(News feed) and user show page(profile) (est. 2 days)
 * User can view all posts made on homepage by user and friends.
 * User can view all posts made on user profile by user and friends.
 * User can create a new post on the homepage.
 * User can create a new post on a user's profile page.
 * User can delete a post made by user.
 
-## 4. View/create/delete comments on posts (est. 2 days)
-* User can view all comments on a post.
+## 4. User profile show page (est. 2 days)
+* User can view all posts on their profile page.
 * User can create a new comment on a post.
 * User can delete a comment on a post.
-* ***Comments are posts with post_id's***
 
 ## 5. Create @user tags on a post/comment/picture (est. 2 days)
 * User can tag a friend as a hyperlink on a post/comment/picture.
