@@ -31,9 +31,11 @@
 ### Optional fields for User creation:
 * `workplace`, `college`, `high_school`, `current_city`, `city`, `hometown`, `relationship_status`, `relationship_id`, `religious_views`, `language`, `address`, `phone_number`
 ### Associations:
-* `has_many: friends`
+* `has_many: friendships`
 * `has_many: posts`
+* `has_many: tagged_posts`
 * `has_many: pictures`
+* `has_many: tagged_pictures`
 * `has_many: messages`
 
 # `friendships` (Friendships Joins-Table)
@@ -51,7 +53,8 @@
 * `user_id` = The User that requested a friendship
 * `friend_id` = The User that accepted the friendship
 ### Associations:
-* `has_many: friendships`
+* `belongs_to: user`
+* `belongs_to: friend`
 ### Important note:
 * `friendships_table` is self-referencing `users_table`
 * Should add two `friendships` for each `friendship`
