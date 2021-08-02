@@ -286,7 +286,7 @@
 		postForm: ["Post body can't be blank"]
 	},
 	session: {
-		currentUserId: 30,
+		currentUser: 30,
 		currentUserFriends: [20, 40, 60, 150]
 	}
 }
