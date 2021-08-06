@@ -2,7 +2,7 @@ Welcome to the Phasebook wiki!
 
 # PhaseBook Design Documents
 
--- not yet live --
+Deployed via Heroku: https://fazebook.herokuapp.com/
 
 * [MVP List](mvp-list)
 * [Database Schema](database-schema)
